@@ -1,19 +1,36 @@
 {
   "schema": 1,
-  "updated": "2026-11-30T17:03:49Z",
-  "sequence": 1796058229,
-  "expires": "2027-05-29T17:03:49Z",
+  "updated": "2026-11-30T18:06:54Z",
+  "sequence": 1796062014,
+  "expires": "2027-05-29T18:06:54Z",
   "revoked": [],
   "revoked_keys": [],
   "channels": {
     "release": {
-      "latest": "0.11.0.0"
+      "latest": "0.11.0.1"
     },
     "develop": {
       "latest": null
     }
   },
   "releases": [
+    {
+      "version": "0.11.0.1",
+      "channel": "release",
+      "date": "2026-11-30",
+      "notes": "notes/0.11.0.1.md",
+      "docker": "ghcr.io/codyrwhite/plexmediamanager:0.11.0.1",
+      "worker_flatpak": "0.11.0.1",
+      "min_worker": "0.11.0.0",
+      "highlights": {
+        "new": [],
+        "fixed": [
+          "**A worker whose clock is off is no longer refused after every main app restart, or locked out past five minutes.** Signed worker requests carry their time, and the main app refuses one more than five minutes off its clock or timed before it last started, so a worker running a few minutes slow (no time sync on its machine) got \"signed request is older than the main app's last start\" after each restart, and one more than five minutes off got nothing at all. Every reply to a worker now carries the main app's time, signed with the worker's key, and workers sign by the main app's clock from then on; a request refused for its time is sent again once, at once. A time in a reply that isn't signed is used for that one retry at most, never kept, and never when it is more than a day off. The worker's page and Settings, Workers show how far a worker's clock is off (for example \"Clock 155 s behind the main app\"). Older workers and main apps keep working as before.",
+          "**Phone layout fixes.** On the Overview, a worker's name no longer shrinks to one letter per line, the Libraries table keeps every number and its \"Files\" heading on one line (the Status column wraps instead), and the Queue forecast's subtitle sits under its title. Opening another System tab while a slow one is still loading no longer paints that tab's error (for example `null is not an object` on Logs) over the new tab."
+        ],
+        "changed": []
+      }
+    },
     {
       "version": "0.11.0.0",
       "channel": "release",
