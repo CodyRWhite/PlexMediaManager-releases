@@ -1,19 +1,37 @@
 {
   "schema": 1,
-  "updated": "2026-12-01T13:05:33Z",
-  "sequence": 1796130333,
-  "expires": "2027-05-30T13:05:33Z",
+  "updated": "2026-12-01T14:19:59Z",
+  "sequence": 1796134799,
+  "expires": "2027-05-30T14:19:59Z",
   "revoked": [],
   "revoked_keys": [],
   "channels": {
     "release": {
-      "latest": "0.11.1.1"
+      "latest": "0.12.0.0"
     },
     "develop": {
       "latest": null
     }
   },
   "releases": [
+    {
+      "version": "0.12.0.0",
+      "channel": "release",
+      "date": "2026-12-01",
+      "notes": "notes/0.12.0.0.md",
+      "docker": "ghcr.io/codyrwhite/plexmediamanager:0.12.0.0",
+      "worker_flatpak": "0.12.0.0",
+      "min_worker": "0.12.0.0",
+      "highlights": {
+        "new": [
+          "**\"Find best settings\" runs on your workers, and its result is kept.** The HEVC settings search (the item page's \"Find best settings\", and the season-folder version) no longer encodes on the main app's CPU for hours: it is queued for a worker that has the chosen encoder (x265 or NVENC), which runs it through its own path map and scratch space and honours pauses, quiet hours and \"Jobs it can take\" (a new job, **Find best settings**, allowed wherever conversions were). With no such worker online the dialog says so at once (and to update your workers when only older ones are online); nothing ever runs on the main app. The dialog now shows each sample as it is scored, not only each finished setting, and shows a file's last result again when reopened, also after a reload or a restart, so \"Use this setting\" no longer fails with \"run the optimiser first\" (it still does when the file changed since). A search stops early once no setting left can make the video \"Smallest saving\" smaller (a small anime source no longer tests all 14 settings). The sample encodes and the preview stay on the worker: the preview is fetched from it when you open it, and the worker removes them as soon as the file is converted, or after the new setting \"Keep \"Find best settings\" samples\" (Settings, Video, 7 days); the result itself stays, so its setting can still be used. The main app checks every result a worker sends (only the settings the search asked for, judged against its own quality floor and \"Smallest saving\") and serves preview files only as images or video, sandboxed, to operators and admins. While a search waits for a worker it holds the one job slot, as other runs do: it ends with the reason when no worker takes it within 30 minutes (time while every worker that could run it is paused for a while, e.g. while Plex plays or in pause hours, doesn't count, and the dialog says why it waits; nor does time spent waiting behind another search on the worker), it is refused when every such worker is offline or paused by hand, and closing the dialog keeps it running (it shows in Activity) while Cancel stops it; searches leave the job slot with multi-select. A worker keeps samples only for one-file searches, within a new `optimize_sample_budget_gb` in its `config.toml` (20 GB; the least recently used go first, and none are kept when its scratch disk runs low), and drops them when another file turns up at the same path. A folder run's search that ends without a result no longer marks its files \"not worth converting\": they keep their plans, and the run ends with a warning and the bell. Update both workers along with the main app."
+        ],
+        "fixed": [
+          "**\"Find best settings\" no longer runs ffmpeg on a main app that doesn't process files.** Before the search moved to workers, the HEVC search (one file or a folder) could run on the main app even with Settings, Workers, \"Help process files\" off, which is how a NAS install is meant to run. A main app never runs it now: it is queued for a worker, or refused with a plain reason when none can take it. Tests keep it that way."
+        ],
+        "changed": []
+      }
+    },
     {
       "version": "0.11.1.1",
       "channel": "release",
