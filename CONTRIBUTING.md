@@ -6,8 +6,8 @@ Spotted a mistake in the release notes, hit a bug in PlexMediaManager (PMM) or h
 
 ## Feed Files
 
-`releases.json`, `releases.json.sig` and `notes/` are made by the app's release and signed. An edit by hand is **not**
-accepted, because it would break the signature. For a mistake in the notes, open an issue.
+`releases.json`, `releases.json.sig` and `notes/` are made by the app's release. An edit by hand is **not** accepted:
+the feed is signed, and any change to `releases.json` breaks its signature. For a mistake in the notes, open an issue.
 
 ## Changes to the Texts
 
