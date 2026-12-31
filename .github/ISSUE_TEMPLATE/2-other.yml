@@ -1,0 +1,17 @@
+name: Something else
+description: An idea, a question, or a mistake in the release notes or the feed.
+body:
+  - type: textarea
+    id: about
+    attributes:
+      label: What is it about
+      description: For the release notes, name the version. For the app, name the page if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What should be different
+      description: Please leave out keys, tokens, names and addresses.
+    validations:
+      required: true

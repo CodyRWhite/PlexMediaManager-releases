@@ -18,3 +18,7 @@ Pull requests for the other texts, such as the README, are welcome.
 3. Open a pull request into `main`. Say what changes and why.
 
 The checks must pass before it's merged.
+
+**The templates are checked.** Issues and pull requests need text under each heading. Tick each line of the checklist, or write
+`(n/a: reason)` after it. A comment says what is still missing, and an edit runs the check again. An incomplete issue
+closes after 14 days without an answer.
