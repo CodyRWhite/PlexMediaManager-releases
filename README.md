@@ -8,6 +8,8 @@ private for now; this feed is public so that every install can see which version
 
 ## Versions
 
+[![Latest release](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FCodyRWhite%2FPlexMediaManager-releases%2Fmain%2Freleases.json&query=%24.channels.release.latest&label=latest%20release)](releases.json)
+
 PMM uses four-part versions: **MAJOR.MINOR.RELEASE.BUGFIX**
 
 | Part | Increases when |
@@ -43,5 +45,15 @@ Channels: **release** (stable, deployed) and **develop** (preview builds, never 
   ]
 }
 ```
+## License and Security
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+The [MIT license](LICENSE) covers this feed only. PMM itself is GPL-3.0-or-later.
+
+Found a security problem in the feed or in PMM? [SECURITY.md](SECURITY.md) says how to report it in private. For
+everything else, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## How This Repository Is Updated
 
 This repository is updated automatically by the application's release pipeline.
